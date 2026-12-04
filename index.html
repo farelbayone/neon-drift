@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#070813">
-<title>NEON DRIFT — Arcade Racer</title>
+<title>TURBO VECTOR — Arcade Racer</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Space+Mono:wght@400;700&display=swap');
 :root{--cyan:#61f5ff;--pink:#ff4fba;--violet:#9b7cff;--bg:#070813;--panel:#0e1020;--line:#282b4b;--text:#eaf7ff;--muted:#8994b7}
@@ -31,13 +31,13 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:10px;fl
 </head>
 <body>
 <div class="game">
-<header><div class="logo">✦ NEON DRIFT</div><div class="topmeta">ARCADE RACING // NIGHT CIRCUIT</div></header>
+<header><div class="logo">✦ TURBO VECTOR</div><div class="topmeta">ARCADE RACING // NIGHT CIRCUIT</div></header>
 <div class="layout">
 <section>
 <div class="track">
-<canvas id="game" width="800" height="500" aria-label="Neon Drift game canvas"></canvas>
+<canvas id="game" width="800" height="500" aria-label="Turbo Vector game canvas"></canvas>
 <div class="overlay" id="overlay"><div class="modal">
-<div class="tag">NIGHT CIRCUIT // 01</div><h1 id="title">NEON<br>DRIFT</h1>
+<div class="tag">NIGHT CIRCUIT // 01</div><h1 id="title">TURBO<br>VECTOR</h1>
 <p id="message">The city never sleeps. Dodge traffic, collect energy, and stay on the road. How long can you last?</p>
 <button class="btn" id="start">START ENGINE</button>
 <p style="font-size:10px;color:#7f8aac">← → / A D to steer · SPACE to boost · ESC to pause</p>
@@ -54,21 +54,21 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:10px;fl
 <div class="panel tip"><h2>CONTROLS</h2><span class="key">←</span> <span class="key">→</span> / <span class="key">A</span> <span class="key">D</span> steer<br><span class="key">SPACE</span> boost<br><span class="key">ESC</span> pause<br>Mobile: touch controls below the track.</div>
 </aside>
 </div>
-<footer><span>NEON DRIFT // BUILD 1.0 // KEEP YOUR EYES ON THE ROAD</span><button id="restart">RESTART RUN</button></footer>
+<footer><span>TURBO VECTOR // BUILD 1.0 // KEEP YOUR EYES ON THE ROAD</span><button id="restart">RESTART RUN</button></footer>
 </div>
 <script>
 (()=>{'use strict';
 const c=document.getElementById('game'),x=c.getContext('2d'),W=800,H=500;
 const $=id=>document.getElementById(id);
 const overlay=$('overlay'),title=$('title'),message=$('message'),start=$('start');
-let mode='menu',last=0,time=0,score=0,best=Number(localStorage.getItem('neonDriftBest')||0),speed=220,shield=100,cells=0,roadOffset=0,spawn=0,cellSpawn=0,shake=0;
+let mode='menu',last=0,time=0,score=0,best=Number(localStorage.getItem('turboVectorBest')||0),speed=220,shield=100,cells=0,roadOffset=0,spawn=0,cellSpawn=0,shake=0;
 const keys=new Set(),traffic=[],pickups=[];
 const player={x:W/2,y:H-105,w:42,h:72,lean:0};
 const lanes=[W*.32,W*.5,W*.68];
 $('best').textContent=fmt(best);
 function fmt(n){return Math.floor(n).toString().padStart(6,'0')}
 function reset(){mode='playing';time=0;score=0;speed=220;shield=100;cells=0;roadOffset=0;spawn=.5;cellSpawn=2;shake=0;traffic.length=0;pickups.length=0;player.x=W/2;player.lean=0;overlay.classList.add('hidden');updateUI()}
-function end(){mode='over';best=Math.max(best,Math.floor(score));localStorage.setItem('neonDriftBest',best);$('best').textContent=fmt(best);title.innerHTML='RUN<br>ENDED';message.textContent='A collision took you out. The night circuit is still waiting. Start another run and beat your best distance.';start.textContent='RACE AGAIN';overlay.classList.remove('hidden')}
+function end(){mode='over';best=Math.max(best,Math.floor(score));localStorage.setItem('turboVectorBest',best);$('best').textContent=fmt(best);title.innerHTML='RUN<br>ENDED';message.textContent='A collision took you out. The night circuit is still waiting. Start another run and beat your best distance.';start.textContent='RACE AGAIN';overlay.classList.remove('hidden')}
 function pause(){if(mode==='playing'){mode='paused';title.textContent='PAUSED';message.textContent='Catch your breath. The circuit is on hold.';start.textContent='RESUME RACE';overlay.classList.remove('hidden')}else if(mode==='paused'){mode='playing';overlay.classList.add('hidden')}}
 function updateUI(){$('score').textContent=fmt(score);$('speed').textContent=Math.floor(speed)+' KM/H';$('shieldText').textContent=shield>65?'READY':shield>30?'LOW':'CRITICAL';$('shieldBar').firstElementChild.style.width=shield+'%';$('shieldBar').firstElementChild.style.background=shield>30?'linear-gradient(90deg,#61f5ff,#9b7cff)':'#ff4fba';$('cells').textContent=cells}
 function spawnCar(){const lane=lanes[Math.floor(Math.random()*lanes.length)];const colors=['#ff4fba','#ffb86b','#a28aff','#e9f4ff'];traffic.push({x:lane+(Math.random()*24-12),y:-90,w:38+Math.random()*9,h:66+Math.random()*12,color:colors[Math.floor(Math.random()*colors.length)],v:.7+Math.random()*.5})}
